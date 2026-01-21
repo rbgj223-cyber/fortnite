@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>You Are Loved (No Fortnite Required)</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
+      background: linear-gradient(135deg, #a1c4fd, #fbc2eb);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: floatUp 8s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0.8);
+        opacity: 0;
+      }
+      10% { opacity: 0.7; }
+      100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      max-width: 520px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      animation: popIn 1s ease-out;
+      position: relative;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      color: #6a5acd;
+      animation: gentleBounce 2.5s infinite;
+    }
+
+    @keyframes gentleBounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    p {
+      font-size: 1.1em;
+      margin: 15px 0;
+      color: #444;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 14px 24px;
+      font-size: 1em;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #333;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+    }
+
+    .message {
+      margin-top: 25px;
+      font-weight: bold;
+      color: #ff69b4;
+      font-size: 1.2em;
+      min-height: 1.5em;
+    }
+
+    /* Character */
+    .character {
+      margin: 20px auto 0;
+      width: 120px;
+    }
+
+    .face {
+      background: #ffe4ec;
+      border-radius: 50%;
+      width: 120px;
+      height: 120px;
+      position: relative;
+      box-shadow: inset 0 -4px 0 rgba(0,0,0,0.05);
+    }
+
+    .eye {
+      width: 10px;
+      height: 10px;
+      background: #333;
+      border-radius: 50%;
+      position: absolute;
+      top: 45px;
+    }
+
+    .eye.left { left: 35px; }
+    .eye.right { right: 35px; }
+
+    .smile {
+      width: 40px;
+      height: 20px;
+      border-bottom: 4px solid #ff69b4;
+      border-radius: 0 0 40px 40px;
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .arm {
+      width: 40px;
+      height: 12px;
+      background: #ffe4ec;
+      position: absolute;
+      top: 75px;
+      right: -30px;
+      border-radius: 10px;
+      transform-origin: left center;
+      animation: wave 2.5s infinite;
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: rotate(10deg); }
+      50% { transform: rotate(-20deg); }
+    }
+
+    .big-wave {
+      animation: bigWave 0.6s ease-in-out 3;
+    }
+
+    @keyframes bigWave {
+      0% { transform: rotate(10deg); }
+      50% { transform: rotate(-45deg); }
+      100% { transform: rotate(10deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>You Are Amazing 💖</h1>
+
+    <p><strong>You never need to feel bad for not playing Fortnite.</strong></p>
+
+    <p>
+      I love you when you game with me,  
+      when you don’t,  
+      and when Fortnite does not exist.
+    </p>
+
+    <button onclick="showMessage()">Click for reassurance ✨</button>
+
+    <div class="message" id="message"></div>
+
+    <div class="character">
+      <div class="face">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="smile"></div>
+        <div class="arm" id="arm"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const messages = [
+      "You are loved more than any Victory Royale 💙",
+      "You > Fortnite. Always.",
+      "No game required to be perfect",
+      "I choose you every single time",
+      "Your happiness matters most ❤️"
+    ];
+
+    function showMessage() {
+      document.getElementById("message").textContent =
+        messages[Math.floor(Math.random() * messages.length)];
+
+      const arm = document.getElementById("arm");
+      arm.classList.remove("big-wave");
+      void arm.offsetWidth;
+      arm.classList.add("big-wave");
+    }
+
+    // Floating hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = Math.random() > 0.5 ? "💖" : "💙";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 6 + Math.random() * 4 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 10000);
+    }
+
+    setInterval(createHeart, 600);
+  </script>
+
+</body>
+</html>
